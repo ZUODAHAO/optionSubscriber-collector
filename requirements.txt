@@ -1,0 +1,8 @@
+openai
+requests
+pandas
+jinja2
+matplotlib
+yagmail
+finnhub-python
+websocket-client

@@ -1,0 +1,28 @@
+{
+  "name": "optiontracker",
+  "version": "1.0.0",
+  "description": "GPT-Powered Unusual Option Flow Tracker",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "prebuild:email": "rm -rf dist",
+    "build:email": "maizzle build production --config=maizzle.config.cjs"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/qijunhou/optionTracker.git"
+  },
+  "keywords": [],
+  "author": "",
+  "type": "module",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/qijunhou/optionTracker/issues"
+  },
+  "homepage": "https://github.com/qijunhou/optionTracker#readme",
+  "devDependencies": {
+    "@maizzle/cli": "^2.0.0",
+    "@maizzle/framework": "^5.0.8",
+    "maizzle": "^0.0.1"
+  }
+}

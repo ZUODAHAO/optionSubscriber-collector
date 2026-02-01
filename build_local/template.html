@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>GPT Option Flow Daily Report</title>
+  <!-- Maizzle will inline Tailwind CSS here -->
+</head>
+<body class="bg-gray-50 font-sans text-gray-900">
+  <div class="max-w-4xl mx-auto p-6 space-y-6">
+
+    <!-- Industrialized Header -->
+    <header class="flex flex-col sm-flex-row justify-between items-center bg-white shadow-md rounded-lg p-4">
+      <h1 class="text-3xl font-extrabold tracking-tight">📈 GPT Option Flow Daily Report</h1>
+      <time class="mt-2 sm-mt-0 text-gray-500">{{ date }}</time>
+    </header>
+
+    <!-- Artistic TL;DR Panel -->
+    <section class="bg-gradient-to-r from-purple-100 via-pink-100 to-yellow-100 rounded-lg p-5">
+      <h2 class="text-xl font-semibold mb-3 text-purple-700">🎨 Highlights Snapshot</h2>
+      <ul class="grid grid-cols-1 sm-grid-cols-3 gap-4 text-sm">
+        {% for item in sections.top_picks[0:3] %}
+        <li class="flex items-start space-x-2">
+          <span class="flex-none {{ &#039;text-green-600&#039; if item.option_type==&#039;Call&#039; else &#039;text-red-600&#039; }} text-lg">
+            {{ &#039;▲&#039; if item.option_type==&#039;Call&#039; else &#039;▼&#039; }}
+          </span>
+          <div class="space-y-1">
+            <p class="font-semibold">{{ item.symbol }} ${{ item.strike }}</p>
+            <p>{{ item.rating or &#039;N/A&#039; }} ★</p>
+          </div>
+        </li>
+        {% endfor %}
+      </ul>
+    </section>
+
+    <!-- Industrial Overview Table -->
+    <section class="bg-white shadow rounded-lg overflow-x-auto p-4">
+      <h2 class="text-2xl font-semibold mb-4">📊 Overview</h2>
+      <table class="min-w-full text-sm" cellpadding="0" cellspacing="0" role="none">
+        <thead class="bg-gray-100">
+          <tr>
+            <th class="px-3 py-2 text-left">Ticker</th>
+            <th class="px-3 py-2 text-left">Type</th>
+            <th class="px-3 py-2 text-right">Amount</th>
+            <th class="px-3 py-2 text-center">Δ</th>
+            <th class="px-3 py-2 text-center">Rating</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y">
+          {% for sect in [sections.top_picks, sections.earnings_watch, sections.hidden_movers, sections.bear_radar] %}
+            {% for item in sect %}
+            <tr>
+              <td class="px-3 py-2">{{ item.symbol }}</td>
+              <td class="px-3 py-2 {{ &#039;text-green-600&#039; if item.option_type==&#039;Call&#039; else &#039;text-red-600&#039; }}">
+                {{ item.option_type }}
+              </td>
+              <td class="px-3 py-2 text-right">${{ &#039;{:,}&#039;.format(item.amount) }}</td>
+              <td class="px-3 py-2 text-center">{{ item.delta }}</td>
+              <td class="px-3 py-2 text-center">{{ item.rating or &#039;N/A&#039; }}</td>
+            </tr>
+            {% endfor %}
+          {% endfor %}
+        </tbody>
+      </table>
+    </section>
+
+    <!-- Sections with Foldable Details -->
+    {% macro render_section(title, icon, flows) %}
+      {% if flows %}
+      <section class="bg-white shadow rounded-lg p-5 space-y-4">
+        <h2 class="text-2xl font-semibold">{{ icon }} {{ title }}</h2>
+        {% for item in flows %}
+        <article class="border-l-4 border-gray-200 bg-gray-50 rounded-lg p-4 space-y-2">
+          <header class="flex justify-between items-center">
+            <h3 class="text-xl font-bold">{{ item.symbol }}</h3>
+            <span class="px-2 py-1 rounded-full text-sm {{ &#039;bg-green-200 text-green-800&#039; if item.option_type==&#039;Call&#039; else &#039;bg-red-200 text-red-800&#039; }}">
+              {{ item.option_type }} ${{ item.strike }}
+            </span>
+          </header>
+          <div class="grid grid-cols-1 sm-grid-cols-2 gap-4 text-sm text-gray-700">
+            <p>💰 <strong>Amount:</strong> ${{ &#039;{:,}&#039;.format(item.amount) }} (avg ${{ &#039;{:,}&#039;.format(item.avg_amount) }})</p>
+            <p>📊 <strong>Delta:</strong> {{ item.delta }}</p>
+          </div>
+          {% if item.tags %}
+          <p class="text-sm"><strong>🏷️ Tags:</strong>
+            {% for tag in item.tags %}
+            <span class="inline-block bg-blue-100 text-blue-800 px-2 py-0_5 rounded text-xs mr-1">{{ tag }}</span>
+            {% endfor %}
+          </p>
+          {% endif %}
+          <details class="bg-white border-l-4 border-blue-400 p-4">
+            <summary class="cursor-pointer font-medium">🧠 GPT Analysis</summary>
+            <pre class="mt-2 p-3 bg-gray-100 rounded whitespace-pre-wrap leading-relaxed text-sm">{{ item.analysis }}</pre>
+            <p class="mt-2 text-sm text-yellow-700 font-medium">⭐ Tracking Value: {{ item.rating or &#039;N/A&#039; }}</p>
+          </details>
+        </article>
+        {% endfor %}
+      </section>
+      {% endif %}
+    {% endmacro %}
+
+    {{ render_section(&quot;Top Picks&quot;, &quot;📊&quot;, sections.top_picks) }}
+    {{ render_section(&quot;Earnings Watch&quot;, &quot;📈&quot;, sections.earnings_watch) }}
+    {{ render_section(&quot;Hidden Movers&quot;, &quot;🔍&quot;, sections.hidden_movers) }}
+    {{ render_section(&quot;Bear Radar&quot;, &quot;⚠️&quot;, sections.bear_radar) }}
+
+    <!-- Footer with CTA -->
+    <footer class="text-center mt-6">
+      <a href="https://yourproduct.com/upgrade" class="inline-block bg-purple-600 text-white px-6 py-2 rounded-full hover-bg-purple-700 transition">
+        Upgrade for Real-Time Alerts →
+      </a>
+    </footer>
+
+  </div>
+</body>
+</html>

@@ -1,0 +1,42 @@
+# Node.js
+node_modules/
+npm-debug.log*
+yarn-error.log*
+package-lock.json
+yarn.lock
+
+# Maizzle output
+dist/
+
+# Python
+venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+*.cover
+.coverage
+htmlcov/
+.pytest_cache/
+
+# IDE / Editor
+.vscode/
+.idea/
+*.sublime-project
+*.sublime-workspace
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+logs/
+*.log
+
+# Build artifacts
+build/
+*.egg
+*.whl
+
+# Environment files
+.env
+utils/config.py
